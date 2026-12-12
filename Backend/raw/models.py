@@ -1,4 +1,4 @@
-from sqlalchemy import Column, String, Integer, DateTime, ForeignKey, Enum, UniqueConstraint,Boolean
+from sqlalchemy import Column, String, Integer, DateTime, ForeignKey, Enum, Boolean, Numeric
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 from database import Base
@@ -35,6 +35,7 @@ class Services(Base):
     id = Column(Integer, primary_key=True)
     name = Column(String, nullable=False)
     duration_minutes = Column(Integer, nullable=False)
+    price = Column(Numeric(10, 2), nullable=False, server_default="0")
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
     slots = relationship("AvailabilitySlot", back_populates="service")

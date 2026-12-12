@@ -14,7 +14,7 @@ import { Check, Sparkles, AlertCircle, ArrowLeft } from 'lucide-react'
 
 export function BookingPage({ go }) {
   const { services, loading: servicesLoading, error: servicesError } = useServices()
-  const availableDates = useAvailableDates()
+  const availableDates = useAvailableDates(service?.id)
   const [service, setService] = useState(null)
   const [date, setDate] = useState(null)
   const [slot, setSlot] = useState(null)
@@ -32,7 +32,6 @@ export function BookingPage({ go }) {
       if (preselectedId) {
         const found = services.find((s) => String(s.id) === String(preselectedId))
         if (found) {
-          // eslint-disable-next-line react-hooks/set-state-in-effect
           setService(found)
           window.sessionStorage.removeItem('selected_service_id')
         }

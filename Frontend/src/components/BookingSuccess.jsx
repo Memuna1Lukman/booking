@@ -2,8 +2,8 @@ import { CheckCircle2, Calendar, Clock, Video, Mail, ArrowRight } from 'lucide-r
 import { Button } from './ui/Button'
 
 export function BookingSuccess({ booking, onDone }) {
-  const serviceName = booking?.service?.name || booking?.service_name || 'Confirmed Appointment'
-  const date = booking?.date || booking?.slot?.date
+  const serviceName = booking?.service?.name || booking?.service_name || booking?.slot?.service?.name || 'Confirmed Appointment'
+  const date = booking?.date || booking?.slot?.date || booking?.slot?.start_time?.slice(0, 10)
   const time = booking?.start_time || booking?.slot?.start_time
 
   const formattedDate = date

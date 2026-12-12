@@ -53,7 +53,14 @@ export function AdminServicesPage() {
     setSubmittingSlot(true)
     setMessage('')
     try {
-      await createSlot(slot)
+      const selectedService = services.find((item) => String(item.id) === String(slot.service_id))
+      const start = new Date(`${slot.date}T${slot.start_time}:00`)
+      const end = new Date(start.getTime() + Number(selectedService?.duration_minutes || 60) * 60 * 1000)
+      await createSlot({
+        service_id: Number(slot.service_id),
+        start_time: start.toISOString(),
+        end_time: end.toISOString(),
+      })
       setSlot({ service_id: '', date: '', start_time: '' })
       setIsSuccess(true)
       setMessage('Availability slot opened successfully!')

@@ -14,8 +14,8 @@ function formatTime(rawTime) {
 }
 
 export function BookingCard({ booking, onCancel }) {
-  const serviceName = booking.service?.name || booking.service_name || 'Appointment'
-  const date = booking.date || booking.slot?.date
+  const serviceName = booking.service?.name || booking.service_name || booking.slot?.service?.name || 'Appointment'
+  const date = booking.date || booking.slot?.date || booking.slot?.start_time?.slice(0, 10)
   const rawTime = booking.start_time || booking.slot?.start_time
   const time = formatTime(rawTime)
 

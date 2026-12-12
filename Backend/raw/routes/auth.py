@@ -43,13 +43,13 @@ async def login_user(
 
     access_token = oauth.create_token(data={"owner_id": check_user.id})
 
-    # Cross-site cookie requires SameSite="none" and Secure=True in production over HTTPS
+    is_secure = request.url.scheme == "https"
     response.set_cookie(
         key="access_token",
         value=f"Bearer {access_token}",
         httponly=True,
-        secure=True,
-        samesite="none",
+        secure=is_secure,
+        samesite="none" if is_secure else "lax",
         max_age=settings.access_token_expire_minutes * 60
     )
 
@@ -67,13 +67,14 @@ async def login_user(
 @router.post("/logout")
 @router.post("")
 @router.post("/")
-def logout_user(response: Response):
+def logout_user(request: Request, response: Response):
+    is_secure = request.url.scheme == "https"
     response.set_cookie(
         key="access_token",
         value="",
         httponly=True,
-        secure=True,
-        samesite="none",
+        secure=is_secure,
+        samesite="none" if is_secure else "lax",
         max_age=0
     )
     return {"message": "Logout successful"}

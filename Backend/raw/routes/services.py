@@ -40,3 +40,4 @@ def get_unique_service(id:int,db:Session = Depends(get_db)):
     service = db.query(models.Services).filter(models.Services.id == id).first()
     if not service:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="Service Not Found")
+    return service
