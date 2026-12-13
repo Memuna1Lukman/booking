@@ -14,7 +14,6 @@ import { Check, Sparkles, AlertCircle, ArrowLeft } from 'lucide-react'
 
 export function BookingPage({ go }) {
   const { services, loading: servicesLoading, error: servicesError } = useServices()
-  const availableDates = useAvailableDates(service?.id)
   const [service, setService] = useState(null)
   const [date, setDate] = useState(null)
   const [slot, setSlot] = useState(null)
@@ -22,6 +21,7 @@ export function BookingPage({ go }) {
   const [conflict, setConflict] = useState(false)
   const [saving, setSaving] = useState(false)
 
+  const availableDates = useAvailableDates(service?.id)
   const { slots, loading: slotsLoading } = useSlots(service?.id, date)
   const { create } = useBookings(false)
 
@@ -32,7 +32,7 @@ export function BookingPage({ go }) {
       if (preselectedId) {
         const found = services.find((s) => String(s.id) === String(preselectedId))
         if (found) {
-          setService(found)
+          queueMicrotask(() => setService(found))
           window.sessionStorage.removeItem('selected_service_id')
         }
       }
