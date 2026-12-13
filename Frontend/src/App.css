@@ -3189,3 +3189,415 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================================================
+   RESPONSIVE POLISH
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .navbar-inner {
+    padding: 0 20px;
+  }
+
+  .desktop-nav-links,
+  .guest-nav-actions .btn-text-signin,
+  .guest-nav-actions .btn-text-signup {
+    display: none;
+  }
+
+  .mobile-hamburger-btn {
+    display: flex;
+  }
+
+  .mobile-nav-dropdown {
+    display: flex;
+  }
+
+  .user-email-chip {
+    max-width: 150px;
+  }
+
+  .hero-section {
+    gap: 36px;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .reviews-cards-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar-inner {
+    height: 64px;
+    padding: 0 16px;
+    gap: 12px;
+  }
+
+  .brand-logo-mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand-name-text {
+    font-size: 20px;
+  }
+
+  .brand-pill-badge {
+    display: none;
+  }
+
+  .mobile-nav-dropdown {
+    top: 64px;
+    padding: 16px;
+  }
+
+  .user-profile-menu {
+    margin-left: auto;
+  }
+
+  .user-email-chip {
+    max-width: 132px;
+    padding-right: 8px;
+  }
+
+  .btn-signout {
+    width: 36px;
+    padding: 0;
+  }
+
+  .btn-signout span {
+    display: none;
+  }
+
+  .hero-section {
+    padding: 40px 20px 52px;
+    gap: 32px;
+  }
+
+  .hero-headline {
+    font-size: clamp(34px, 9vw, 46px);
+  }
+
+  .hero-subheading {
+    font-size: 16px;
+  }
+
+  .hero-cta-group {
+    width: 100%;
+    margin-bottom: 28px;
+  }
+
+  .hero-cta-group .btn {
+    flex: 1 1 180px;
+  }
+
+  .hero-social-proof {
+    width: 100%;
+    padding: 10px 14px;
+  }
+
+  .companies-trust-bar {
+    margin-bottom: 48px;
+    padding: 20px;
+    gap: 18px;
+  }
+
+  .companies-logos {
+    gap: 18px 28px;
+  }
+
+  .services-section,
+  .features-section,
+  .faq-section {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .services-section,
+  .features-section {
+    margin-bottom: 64px;
+  }
+
+  .how-it-works-section,
+  .reviews-section {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  .features-grid,
+  .reviews-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-banner-card {
+    padding: 40px 20px;
+    border-radius: var(--radius-xl);
+  }
+
+  .site-main-footer {
+    padding: 48px 20px 24px;
+  }
+
+  .booking-page-container {
+    margin-top: 24px;
+    margin-bottom: 64px;
+    padding: 0 20px;
+  }
+
+  .booking-page-header {
+    margin-bottom: 28px;
+  }
+
+  .booking-main-title {
+    font-size: clamp(28px, 8vw, 38px);
+  }
+
+  .booking-subtitle {
+    font-size: 14px;
+  }
+
+  .booking-flow-steps {
+    gap: 18px;
+  }
+
+  .step-card {
+    padding: 20px;
+    border-radius: var(--radius-lg);
+  }
+
+  .step-header {
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .step-heading {
+    font-size: 16px;
+  }
+
+  .step-desc {
+    font-size: 12.5px;
+  }
+
+  .service-card-item {
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .service-card-left {
+    min-width: 0;
+    gap: 12px;
+  }
+
+  .service-info-group {
+    min-width: 0;
+  }
+
+  .service-item-title {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+  }
+
+  .service-badges-row {
+    flex-wrap: wrap;
+  }
+
+  .service-card-right {
+    flex-shrink: 0;
+  }
+
+  .calendar-card {
+    max-width: none;
+    width: 100%;
+  }
+
+  .calendar-grid,
+  .calendar-weekdays {
+    gap: 2px;
+  }
+
+  .calendar-day-btn {
+    min-height: 40px;
+  }
+
+  .time-slots-grid {
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  }
+
+  .reservation-summary-card {
+    padding: 20px;
+  }
+
+  .page-standard-container {
+    margin-top: 28px;
+    margin-bottom: 64px;
+    padding: 0 20px;
+  }
+
+  .page-main-heading {
+    font-size: 28px;
+  }
+
+  .page-header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .user-reservation-card {
+    padding: 18px;
+  }
+
+  .reservation-card-left {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .reservation-service-name {
+    font-size: 16px;
+  }
+
+  .admin-dashboard-card {
+    padding: 20px;
+    border-radius: var(--radius-lg);
+  }
+
+  .auth-page-wrapper {
+    min-height: calc(100vh - 64px);
+    padding: 28px 16px;
+  }
+
+  .auth-card-box {
+    padding: 28px 20px;
+    border-radius: var(--radius-xl);
+  }
+
+  .modal-backdrop {
+    padding: 12px;
+  }
+
+  .modal-body,
+  .modal-header {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-inner {
+    padding: 0 12px;
+  }
+
+  .user-email-text {
+    display: none;
+  }
+
+  .user-email-chip {
+    padding: 2px;
+    background: transparent;
+  }
+
+  .hero-section {
+    padding: 32px 16px 44px;
+  }
+
+  .hero-cta-group,
+  .hero-cta-group .btn {
+    width: 100%;
+  }
+
+  .hero-cta-group .btn {
+    flex-basis: 100%;
+  }
+
+  .hero-widget-col {
+    width: 100%;
+  }
+
+  .hero-interactive-card {
+    border-radius: var(--radius-xl);
+  }
+
+  .widget-card-header,
+  .widget-card-body {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .services-section,
+  .features-section,
+  .faq-section,
+  .booking-page-container,
+  .page-standard-container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .booking-back-btn {
+    font-size: 13px;
+  }
+
+  .step-card,
+  .reservation-summary-card {
+    padding: 16px;
+  }
+
+  .service-card-item {
+    flex-wrap: wrap;
+  }
+
+  .service-card-left {
+    flex: 1 1 100%;
+  }
+
+  .service-card-right {
+    margin-left: 34px;
+  }
+
+  .calendar-selected-summary {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .time-slots-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .reservation-card-top-row,
+  .reservation-meta-row {
+    align-items: flex-start;
+  }
+
+  .reservation-meta-row {
+    gap: 8px 12px;
+  }
+
+  .empty-bookings-panel {
+    padding: 44px 20px;
+  }
+
+  .modal-actions-row {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .modal-actions-row .btn {
+    width: 100%;
+  }
+
+  .booking-success-card {
+    padding: 36px 18px;
+  }
+
+  .confirmed-details-box {
+    padding: 18px;
+  }
+
+  .detail-value {
+    overflow-wrap: anywhere;
+  }
+}
