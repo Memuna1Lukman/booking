@@ -71,6 +71,7 @@
 
 .app-main-content {
   flex: 1;
+  min-width: 0;
 }
 
 /* ==========================================================================
@@ -1051,7 +1052,7 @@
 /* Service Airbnb Cards Grid */
 .services-cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
   gap: 28px;
 }
 
@@ -3600,4 +3601,26 @@
   .detail-value {
     overflow-wrap: anywhere;
   }
+}
+
+/* Prevent long labels and grid children from establishing a wider page. */
+.hero-section > *,
+.booking-two-col-layout > *,
+.admin-grid-layout > *,
+.footer-top-row > *,
+.services-cards-grid > *,
+.search-filter-container > * {
+  min-width: 0;
+}
+
+.search-filter-container,
+.service-search-box,
+.summary-row,
+.summary-row-value {
+  min-width: 0;
+}
+
+.summary-row-value {
+  overflow-wrap: anywhere;
+  text-align: right;
 }
