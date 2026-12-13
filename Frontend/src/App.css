@@ -3624,3 +3624,313 @@
   overflow-wrap: anywhere;
   text-align: right;
 }
+
+/* ==========================================================================
+   CUSTOMER DASHBOARD (/dashboard)
+   ========================================================================== */
+
+.customer-dashboard-page {
+  min-height: calc(100vh - 74px);
+  background: var(--slate-50);
+  padding: 42px 24px 88px;
+}
+
+.customer-dashboard-container {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.customer-dashboard-welcome {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 28px;
+}
+
+.customer-dashboard-welcome h1 {
+  color: var(--slate-900);
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  margin: 4px 0 8px;
+}
+
+.customer-dashboard-welcome p {
+  color: var(--slate-600);
+  font-size: 15px;
+}
+
+.customer-dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.customer-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.customer-stat-icon,
+.dashboard-action-icon,
+.dashboard-service-icon {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  display: grid;
+  place-items: center;
+  color: var(--primary);
+  background: var(--primary-tint);
+  border-radius: 12px;
+}
+
+.customer-stat-icon.is-green {
+  color: var(--success-text);
+  background: var(--success-bg);
+}
+
+.customer-stat-icon.is-blue,
+.dashboard-action-icon.is-blue {
+  color: var(--blue);
+  background: var(--blue-tint);
+}
+
+.customer-stat-card div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.customer-stat-card strong {
+  color: var(--slate-900);
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.customer-stat-card span:not(.customer-stat-icon) {
+  color: var(--slate-500);
+  font-size: 12px;
+}
+
+.customer-dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.85fr);
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 20px;
+}
+
+.customer-dashboard-panel {
+  min-width: 0;
+  padding: 24px;
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.customer-panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.panel-eyebrow {
+  display: block;
+  color: var(--slate-400);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.customer-panel-heading h2 {
+  color: var(--slate-900);
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.dashboard-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 0;
+}
+
+.dashboard-text-link:hover {
+  color: var(--primary-hover);
+}
+
+.dashboard-bookings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dashboard-bookings-list .user-reservation-card {
+  box-shadow: none;
+  padding: 16px;
+}
+
+.dashboard-loading {
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--slate-500);
+  font-size: 13px;
+}
+
+.dashboard-empty-state {
+  padding: 28px 18px;
+  text-align: center;
+  background: var(--slate-50);
+  border: 1px dashed var(--slate-300);
+  border-radius: var(--radius-lg);
+}
+
+.dashboard-empty-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 12px;
+  display: grid;
+  place-items: center;
+  color: var(--slate-500);
+  background: var(--white);
+  border-radius: 50%;
+}
+
+.dashboard-empty-state h3 {
+  color: var(--slate-800);
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.dashboard-empty-state p,
+.dashboard-muted-copy {
+  color: var(--slate-500);
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.dashboard-action-list,
+.dashboard-service-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dashboard-action-item,
+.dashboard-service-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 12px;
+  text-align: left;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  color: var(--slate-400);
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+}
+
+.dashboard-action-item:hover,
+.dashboard-service-item:hover {
+  background: var(--slate-50);
+  border-color: var(--slate-300);
+  transform: translateY(-1px);
+}
+
+.dashboard-action-item > span:nth-child(2),
+.dashboard-service-item > span:nth-child(2) {
+  min-width: 0;
+  flex: 1;
+}
+
+.dashboard-action-item strong,
+.dashboard-service-item strong {
+  display: block;
+  overflow: hidden;
+  color: var(--slate-800);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboard-action-item small,
+.dashboard-service-item small {
+  display: block;
+  overflow: hidden;
+  color: var(--slate-500);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboard-service-icon {
+  color: var(--primary);
+}
+
+.dashboard-services-panel {
+  margin-bottom: 20px;
+}
+
+@media (max-width: 900px) {
+  .customer-dashboard-page {
+    padding: 32px 20px 64px;
+  }
+
+  .customer-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .customer-dashboard-page {
+    padding: 24px 16px 52px;
+  }
+
+  .customer-dashboard-welcome {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .customer-dashboard-welcome .btn {
+    width: 100%;
+  }
+
+  .customer-dashboard-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .customer-dashboard-panel {
+    padding: 18px;
+    border-radius: var(--radius-lg);
+  }
+
+  .customer-panel-heading h2 {
+    font-size: 18px;
+  }
+
+  .dashboard-bookings-list .user-reservation-card {
+    padding: 14px;
+  }
+}

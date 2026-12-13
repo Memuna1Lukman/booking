@@ -7,6 +7,7 @@ import { BookingPage } from './pages/BookingPage'
 import { MyBookingsPage } from './pages/MyBookingsPage'
 import { LoginPage } from './pages/LoginPage'
 import { AdminServicesPage } from './pages/AdminServicesPage'
+import { DashboardPage } from './pages/DashboardPage'
 import {
   Calendar,
   LogOut,
@@ -74,10 +75,10 @@ function Navigation({ go, currentRoute }) {
         <nav className="desktop-nav-links" aria-label="Main Navigation">
           <button
             type="button"
-            className={`nav-link-btn ${currentRoute === '/' ? 'is-active' : ''}`}
-            onClick={() => navigateTo('/')}
+            className={`nav-link-btn ${currentRoute === (user ? '/dashboard' : '/') ? 'is-active' : ''}`}
+            onClick={() => navigateTo(user ? '/dashboard' : '/')}
           >
-            Home
+            {user ? 'Dashboard' : 'Home'}
           </button>
           <button
             type="button"
@@ -174,10 +175,10 @@ function Navigation({ go, currentRoute }) {
         <div className="mobile-nav-dropdown">
           <button
             type="button"
-            className={`mobile-nav-item ${currentRoute === '/' ? 'is-active' : ''}`}
-            onClick={() => navigateTo('/')}
+            className={`mobile-nav-item ${currentRoute === (user ? '/dashboard' : '/') ? 'is-active' : ''}`}
+            onClick={() => navigateTo(user ? '/dashboard' : '/')}
           >
-            Home
+            {user ? 'Dashboard' : 'Home'}
           </button>
           <button
             type="button"
@@ -249,13 +250,16 @@ function Navigation({ go, currentRoute }) {
 
 function AppContent() {
   const route = useRoute()
+  const { user } = useAuth()
   const go = (path) => {
     window.location.hash = path
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   const page =
-    route === '/book' ? (
+    route === '/dashboard' ? (
+      <DashboardPage go={go} />
+    ) : route === '/book' ? (
       <BookingPage go={go} />
     ) : route === '/bookings' ? (
       <MyBookingsPage go={go} />
@@ -266,7 +270,7 @@ function AppContent() {
     ) : route === '/admin' ? (
       <AdminServicesPage />
     ) : (
-      <HomePage go={go} />
+      user ? <DashboardPage go={go} /> : <HomePage go={go} />
     )
 
   return (

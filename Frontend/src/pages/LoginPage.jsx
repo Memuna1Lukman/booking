@@ -78,7 +78,7 @@ export function LoginPage({ go, initialMode = 'login' }) {
           password,
         })
         if (loggedInUser) {
-          go('/bookings')
+          go(loggedInUser?.user?.is_admin ? '/admin' : '/dashboard')
         } else {
           setSuccessMsg('Account created successfully! Please sign in.')
           setLocalMode('login')
@@ -97,8 +97,8 @@ export function LoginPage({ go, initialMode = 'login' }) {
     } else {
       setLoading(true)
       try {
-        await login({ email: email.trim(), password })
-        go('/bookings')
+        const loggedInUser = await login({ email: email.trim(), password })
+        go(loggedInUser?.user?.is_admin ? '/admin' : '/dashboard')
       } catch (err) {
         setError(err.message || 'Invalid email or password.')
       } finally {
