@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useAuth } from '../hooks/useAuth'
 import { Button } from '../components/ui/Button'
 import { Spinner } from '../components/ui/Spinner'
+import { getPostAuthPath } from '../app/access'
 import {
   Mail,
   Lock,
@@ -13,7 +14,6 @@ import {
   User,
   UserPlus,
   LogIn,
-  CheckCircle2,
 } from 'lucide-react'
 
 export function LoginPage({ go, initialMode = 'login' }) {
@@ -28,22 +28,22 @@ export function LoginPage({ go, initialMode = 'login' }) {
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
   const [error, setError] = useState('')
-  const [successMsg, setSuccessMsg] = useState('')
   const [loading, setLoading] = useState(false)
+  const authQuery = window.location.hash.slice(1).split('?')[1] || ''
+  const returnPath = getPostAuthPath(`?${authQuery}`)
+  const authSuffix = returnPath !== '/dashboard' ? `?returnTo=${encodeURIComponent(returnPath)}` : ''
 
   const switchMode = (newMode) => {
     setLocalMode(newMode)
     setError('')
-    setSuccessMsg('')
     if (go) {
-      go(newMode === 'signup' ? '/signup' : '/login')
+      go(`${newMode === 'signup' ? '/signup' : '/login'}${authSuffix}`)
     }
   }
 
   const submit = async (event) => {
     event.preventDefault()
     setError('')
-    setSuccessMsg('')
 
     if (mode === 'signup') {
       const cleanUsername = username.trim()
@@ -77,14 +77,7 @@ export function LoginPage({ go, initialMode = 'login' }) {
           email: cleanEmail,
           password,
         })
-        if (loggedInUser) {
-          go(loggedInUser?.user?.is_admin ? '/admin' : '/dashboard')
-        } else {
-          setSuccessMsg('Account created successfully! Please sign in.')
-          setLocalMode('login')
-          setPassword('')
-          setConfirmPassword('')
-        }
+        go(loggedInUser?.user?.is_admin ? '/admin' : returnPath)
       } catch (err) {
         if (err.status === 409 || err.message?.toLowerCase().includes('already exist')) {
           setError('An account with this email or username already exists.')
@@ -98,7 +91,7 @@ export function LoginPage({ go, initialMode = 'login' }) {
       setLoading(true)
       try {
         const loggedInUser = await login({ email: email.trim(), password })
-        go(loggedInUser?.user?.is_admin ? '/admin' : '/dashboard')
+        go(loggedInUser?.user?.is_admin ? '/admin' : returnPath)
       } catch (err) {
         setError(err.message || 'Invalid email or password.')
       } finally {
@@ -257,13 +250,6 @@ export function LoginPage({ go, initialMode = 'login' }) {
             {error && (
               <div className="auth-error-banner" role="alert">
                 <span>{error}</span>
-              </div>
-            )}
-
-            {successMsg && (
-              <div className="auth-success-banner" role="status">
-                <CheckCircle2 size={16} />
-                <span>{successMsg}</span>
               </div>
             )}
 

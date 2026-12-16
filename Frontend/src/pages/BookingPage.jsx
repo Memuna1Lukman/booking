@@ -19,10 +19,11 @@ export function BookingPage({ go }) {
   const [slot, setSlot] = useState(null)
   const [booking, setBooking] = useState(null)
   const [conflict, setConflict] = useState(false)
+  const [bookingError, setBookingError] = useState('')
   const [saving, setSaving] = useState(false)
 
   const availableDates = useAvailableDates(service?.id)
-  const { slots, loading: slotsLoading } = useSlots(service?.id, date)
+  const { slots, loading: slotsLoading, error: slotsError } = useSlots(service?.id, date)
   const { create } = useBookings(false)
 
   // Check for preselected service from homepage navigation
@@ -55,6 +56,7 @@ export function BookingPage({ go }) {
   const confirm = async () => {
     setSaving(true)
     setConflict(false)
+    setBookingError('')
     try {
       const result = await create({ service_id: service.id, slot_id: slot.id })
       setBooking(result)
@@ -62,7 +64,7 @@ export function BookingPage({ go }) {
       if (error.status === 409) {
         setConflict(true)
       } else {
-        window.alert(error.message || 'Failed to complete reservation.')
+        setBookingError(error.message || 'Failed to complete reservation. Please try again.')
       }
     } finally {
       setSaving(false)
@@ -81,9 +83,9 @@ export function BookingPage({ go }) {
     <section className="booking-page-container">
       {/* Top Breadcrumb / Return */}
       <div className="booking-nav-top">
-        <button type="button" className="booking-back-btn" onClick={() => go('/')}>
+        <button type="button" className="booking-back-btn" onClick={() => go('/dashboard')}>
           <ArrowLeft size={16} />
-          <span>Back to Home</span>
+          <span>Back to Dashboard</span>
         </button>
       </div>
 
@@ -169,11 +171,14 @@ export function BookingPage({ go }) {
                     Once you pick a service and date above, open slots will appear right here.
                   </span>
                 </div>
+              ) : slotsError ? (
+                <div className="alert-banner alert-warning" role="alert"><AlertCircle size={18} /><span>Could not load available times. Please try another date or refresh.</span></div>
               ) : (
                 <TimeSlotList slots={slots} value={slot} onChange={setSlot} loading={slotsLoading} />
               )}
 
               {conflict && <BookingConflictNotice />}
+              {bookingError && <div className="alert-banner alert-warning" role="alert"><AlertCircle size={18} /><span>{bookingError}</span></div>}
             </div>
           </section>
         </div>
@@ -186,7 +191,6 @@ export function BookingPage({ go }) {
             slot={slot}
             onConfirm={confirm}
             loading={saving}
-            go={go}
           />
         </div>
       </div>

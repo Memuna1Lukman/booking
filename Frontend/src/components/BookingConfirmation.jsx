@@ -1,11 +1,9 @@
 import { Calendar, Clock, Video, ShieldCheck, ArrowRight } from 'lucide-react'
-import { useAuth } from '../hooks/useAuth'
 import { Button } from './ui/Button'
 import { Spinner } from './ui/Spinner'
 import { formatTime } from '../utils/dateTime'
 
-export function BookingConfirmation({ service, date, slot, onConfirm, loading, go }) {
-  const { user } = useAuth()
+export function BookingConfirmation({ service, date, slot, onConfirm, loading }) {
   const isComplete = Boolean(service && date && slot)
   const duration = service?.duration_minutes || service?.duration || 60
   const price = service?.price ? `$${service.price}` : 'Free'
@@ -25,16 +23,10 @@ export function BookingConfirmation({ service, date, slot, onConfirm, loading, g
     <aside className="reservation-summary-card">
       <div className="summary-card-header">
         <div className="host-mini-badge">
-          <img
-            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80"
-            alt="Host"
-            className="host-mini-avatar"
-          />
           <div>
-            <span className="host-eyebrow">Verified Host</span>
-            <strong className="host-name">Sarah Jenkins</strong>
+            <span className="host-eyebrow">Ready to review</span>
+            <strong className="host-name">Appointment details</strong>
           </div>
-          <span className="superhost-pill">★ 4.98</span>
         </div>
         <h3 className="summary-title">Reservation Details</h3>
       </div>
@@ -87,10 +79,6 @@ export function BookingConfirmation({ service, date, slot, onConfirm, loading, g
             <span>Session Fee</span>
             <span>{price}</span>
           </div>
-          <div className="summary-price-row">
-            <span>Booking & Sync Fee</span>
-            <span className="text-success">$0.00</span>
-          </div>
           <div className="summary-price-row total-row">
             <strong>Total</strong>
             <strong className="total-amount">{price}</strong>
@@ -99,45 +87,9 @@ export function BookingConfirmation({ service, date, slot, onConfirm, loading, g
       </div>
 
       <div className="summary-actions">
-        {user ? (
-          <Button
-            variant="primary"
-            className="confirm-booking-btn"
-            onClick={onConfirm}
-            disabled={!isComplete || loading}
-          >
-            {loading ? (
-              <>
-                <Spinner size="sm" />
-                <span>Reserving slot…</span>
-              </>
-            ) : (
-              <>
-                <span>Confirm Reservation</span>
-                <ArrowRight size={16} />
-              </>
-            )}
-          </Button>
-        ) : (
-          <div className="booking-auth-prompt-box">
-            <Button
-              variant="primary"
-              className="confirm-booking-btn"
-              onClick={() => (go ? go('/signup') : (window.location.hash = '/signup'))}
-              disabled={!isComplete}
-            >
-              <span>Sign Up to Reserve</span>
-              <ArrowRight size={16} />
-            </Button>
-            <button
-              type="button"
-              className="booking-auth-signin-link"
-              onClick={() => (go ? go('/login') : (window.location.hash = '/login'))}
-            >
-              Already have an account? Sign in
-            </button>
-          </div>
-        )}
+        <Button variant="primary" className="confirm-booking-btn" onClick={onConfirm} disabled={!isComplete || loading}>
+          {loading ? <><Spinner size="sm" /><span>Reserving slot…</span></> : <><span>Confirm reservation</span><ArrowRight size={16} /></>}
+        </Button>
       </div>
 
       <div className="summary-guarantee-note">

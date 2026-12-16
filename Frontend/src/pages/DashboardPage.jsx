@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { Calendar, CheckCircle2, Clock3, ArrowRight, Plus, Sparkles } from 'lucide-react'
 import { useAuth } from '../hooks/useAuth'
 import { useBookings } from '../hooks/useBookings'
@@ -11,10 +10,6 @@ export function DashboardPage({ go }) {
   const { user, loading: authLoading } = useAuth()
   const { bookings, loading: bookingsLoading } = useBookings(Boolean(user))
   const { services, loading: servicesLoading } = useServices()
-
-  useEffect(() => {
-    if (!authLoading && !user) go('/login')
-  }, [authLoading, go, user])
 
   if (authLoading) {
     return (

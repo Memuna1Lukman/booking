@@ -17,11 +17,7 @@ export function AuthProvider({ children }) {
   }
   const signup = async (userData) => {
     await authApi.register(userData)
-    try {
-      return await login({ email: userData.email, password: userData.password })
-    } catch {
-      return null
-    }
+    return login({ email: userData.email, password: userData.password })
   }
   const logout = async () => {
     try { await authApi.logout() } finally { setUser(null) }
