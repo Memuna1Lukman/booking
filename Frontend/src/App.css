@@ -4006,6 +4006,7 @@
 .public-search-field input { width: 100%; border: 0; outline: 0; background: transparent; font-size: 14px; }
 .public-service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .public-service-card { display: flex; min-height: 270px; flex-direction: column; padding: 22px; border: 1px solid var(--slate-200); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+.public-service-image { width: calc(100% + 44px); height: 128px; object-fit: cover; margin: -22px -22px 18px; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
 .public-service-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .public-service-icon { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 12px; color: var(--primary-hover); background: var(--primary-tint); }
 .public-service-id { color: var(--slate-400); font: 11px 'JetBrains Mono', monospace; }

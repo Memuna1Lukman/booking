@@ -9,7 +9,8 @@ import { LoginPage } from './pages/LoginPage'
 import { AdminServicesPage } from './pages/AdminServicesPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { Spinner } from './components/ui/Spinner'
-import { PUBLIC_NAV_ITEMS, isProtectedRoute, loginPathFor } from './app/access'
+import { PUBLIC_NAV_ITEMS, isProtectedRoute } from './app/access'
+import { protectedRouteRedirect } from './app/routeBehavior'
 import {
   Calendar,
   LogOut,
@@ -36,7 +37,7 @@ function useRoute() {
   return route
 }
 
-function Navigation({ go, currentRoute }) {
+export function Navigation({ go, currentRoute }) {
   const { user, logout } = useAuth()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -140,14 +141,15 @@ function Navigation({ go, currentRoute }) {
   )
 }
 
-function ProtectedRoute({ route, go, children }) {
+export function ProtectedRoute({ route, go, children }) {
   const { user, loading } = useAuth()
+  const redirectPath = protectedRouteRedirect(route, user, loading)
 
   useEffect(() => {
-    if (!loading && !user) go(loginPathFor(route))
-  }, [go, loading, route, user])
+    if (redirectPath) go(redirectPath)
+  }, [go, redirectPath])
 
-  if (loading || !user) {
+  if (loading || redirectPath) {
     return <div className="page-loading-center"><Spinner size="lg" /><p>Checking your account…</p></div>
   }
   return children

@@ -5,6 +5,7 @@ import { useServices } from '../hooks/useServices'
 import { BookingCard } from '../components/BookingCard'
 import { Button } from '../components/ui/Button'
 import { Spinner } from '../components/ui/Spinner'
+import { upcomingBookings } from '../utils/bookings'
 
 export function DashboardPage({ go }) {
   const { user, loading: authLoading } = useAuth()
@@ -25,7 +26,7 @@ export function DashboardPage({ go }) {
   }
 
   const firstName = user.username?.split(' ')[0] || user.email?.split('@')[0] || 'there'
-  const upcomingBookings = bookings.filter((booking) => booking.status !== 'cancelled').slice(0, 3)
+  const upcoming = upcomingBookings(bookings).slice(0, 3)
   const featuredServices = services.slice(0, 3)
 
   return (
@@ -50,7 +51,7 @@ export function DashboardPage({ go }) {
           </div>
           <div className="customer-stat-card">
             <span className="customer-stat-icon is-green"><CheckCircle2 size={18} /></span>
-            <div><strong>{upcomingBookings.length}</strong><span>Upcoming appointments</span></div>
+            <div><strong>{upcoming.length}</strong><span>Upcoming appointments</span></div>
           </div>
           <div className="customer-stat-card">
             <span className="customer-stat-icon is-blue"><Clock3 size={18} /></span>
@@ -67,9 +68,9 @@ export function DashboardPage({ go }) {
 
             {bookingsLoading ? (
               <div className="dashboard-loading"><Spinner size="md" /><span>Loading your appointments…</span></div>
-            ) : upcomingBookings.length ? (
+            ) : upcoming.length ? (
               <div className="dashboard-bookings-list">
-                {upcomingBookings.map((booking) => <BookingCard key={booking.id} booking={booking} />)}
+                {upcoming.map((booking) => <BookingCard key={booking.id} booking={booking} />)}
               </div>
             ) : (
               <div className="dashboard-empty-state">

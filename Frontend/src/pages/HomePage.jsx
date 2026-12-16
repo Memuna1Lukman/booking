@@ -15,6 +15,13 @@ import {
   UserPlus,
 } from 'lucide-react'
 
+const serviceImages = [
+  'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80',
+  'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80',
+  'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80',
+  'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80',
+]
+
 function formatPrice(price) {
   if (price === null || price === undefined || price === '') return 'Price available on request'
   const value = Number(price)
@@ -55,7 +62,7 @@ export function HomePage({ go }) {
           </div>
         </div>
 
-        <div className="public-hero-panel" aria-label="How scheduling works">
+        <div className="public-hero-panel" id="how-it-works" role="region" aria-label="How scheduling works">
           <div className="public-panel-kicker">A clear path to your appointment</div>
           <div className="public-step"><span>01</span><div><strong>Browse services</strong><p>Review the current offerings and pricing.</p></div></div>
           <div className="public-step"><span>02</span><div><strong>Create your account</strong><p>Keep your appointment history connected to you.</p></div></div>
@@ -83,8 +90,9 @@ export function HomePage({ go }) {
           <div className="public-state public-state-error" role="alert"><strong>Services are temporarily unavailable.</strong><span>Please try again shortly.</span></div>
         ) : filteredServices.length ? (
           <div className="public-service-grid">
-            {filteredServices.map((service) => (
+            {filteredServices.map((service, index) => (
               <article className="public-service-card" key={service.id}>
+                <img className="public-service-image" src={serviceImages[index % serviceImages.length]} alt="" loading="lazy" />
                 <div className="public-service-card-top"><span className="public-service-icon"><Calendar size={20} /></span><span className="public-service-id">Service {service.id}</span></div>
                 <h3>{service.name}</h3>
                 <div className="public-service-meta"><span><Clock size={15} /> {service.duration_minutes} minutes</span><strong>{formatPrice(service.price)}</strong></div>

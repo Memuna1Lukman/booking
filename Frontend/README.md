@@ -62,6 +62,8 @@ Set the backend environment variables above in Render and set `CORS_ORIGINS` to 
 The frontend sends cookies with every API request, so the API must allow the exact frontend origin, `allow_credentials` must remain enabled, and production login cookies require HTTPS. Do not use `*` for a credentialed CORS origin.
 
 For Vercel, use `Frontend` as the project root, set `VITE_API_URL` to the deployed API URL, and use `npm run build` with `dist` as the output directory.
+Vercel Git integration can deploy this project directly from the repository and is independent of the optional GitHub Actions deployment workflow. If both are enabled, configure only one production deployment path to avoid duplicate deploys.
+The GitHub Actions deployment job requires the repository/environment secrets `VERCEL_TOKEN`, `VERCEL_ORG_ID`, and `VERCEL_PROJECT_ID`; it fails with an explicit error when any are missing. No secret values are stored in the repository.
 
 ## Data and access rules
 
