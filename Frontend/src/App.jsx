@@ -50,8 +50,9 @@ function Navigation({ go, currentRoute }) {
   const navigateTo = (path) => {
     setMobileMenuOpen(false)
     go(path)
-    if (path === '/#services') {
-      window.setTimeout(() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' }), 0)
+    const sectionId = path.split('#')[1]
+    if (sectionId) {
+      window.setTimeout(() => document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' }), 0)
     }
   }
 

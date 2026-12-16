@@ -27,7 +27,7 @@ test('protected route redirects preserve the requested page', () => {
 })
 
 test('public navigation exposes no direct booking action', () => {
-  assert.deepEqual(PUBLIC_NAV_ITEMS.map(({ label }) => label), ['Home', 'Services'])
+  assert.deepEqual(PUBLIC_NAV_ITEMS.map(({ label }) => label), ['Home', 'Services', 'How it works'])
   assert.equal(PUBLIC_NAV_ITEMS.some(({ path }) => ['/book', '/bookings'].includes(path)), false)
   assert.equal(PUBLIC_SERVICE_CTA, 'Create account to book')
 })

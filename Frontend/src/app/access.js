@@ -23,6 +23,7 @@ export function getPostAuthPath(search = '') {
 export const PUBLIC_NAV_ITEMS = [
   { label: 'Home', path: '/' },
   { label: 'Services', path: '/#services' },
+  { label: 'How it works', path: '/#how-it-works' },
 ]
 
 export const PUBLIC_SERVICE_CTA = 'Create account to book'
