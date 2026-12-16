@@ -1,4 +1,4 @@
-const RAW_URL = import.meta.env.VITE_API_URL || 'https://booking-raw.vercel.app'
+const RAW_URL = import.meta.env.VITE_API_URL || 'https://booking-1-0c7i.onrender.com'
 const API_URL = RAW_URL.replace(/\/+$/, '')
 
 async function request(path, options = {}) {
