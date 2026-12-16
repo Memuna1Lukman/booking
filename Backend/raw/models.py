@@ -64,5 +64,6 @@ class Bookings(Base):
     status = Column(Enum(BookingStatus), nullable=False, default=BookingStatus.confirmed)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
-    slot = relationship("AvailabilitySlot", back_populates="booking")
+    slot = relationship("AvailabilitySlot", back_populates="bookings")
     user = relationship("Users", back_populates="bookings")
+
