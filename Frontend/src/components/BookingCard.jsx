@@ -51,7 +51,7 @@ export function BookingCard({ booking, onCancel }) {
       </div>
 
       <div className="reservation-card-right">
-        {onCancel && (
+        {onCancel && booking.status !== 'cancelled' && (
           <button
             type="button"
             className="btn-cancel-reservation"

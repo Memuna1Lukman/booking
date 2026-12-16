@@ -5,7 +5,8 @@ export function useSlots(serviceId, date) {
   useEffect(() => { queueMicrotask(() => {
     if (!serviceId || !date) { setSlots([]); return }
     setLoading(true); setError(null)
-    getSlots({ serviceId, date }).then((data) => setSlots(Array.isArray(data) ? data : data.items || [])).catch(setError).finally(() => setLoading(false))
+    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
+    getSlots({ serviceId, date, timezone }).then((data) => setSlots(Array.isArray(data) ? data : data.items || [])).catch(setError).finally(() => setLoading(false))
   }) }, [serviceId, date])
   return { slots, loading, error }
 }

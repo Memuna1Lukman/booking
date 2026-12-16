@@ -28,8 +28,14 @@ class UserOut(BaseModel):
 #=====================  Services Schema======================
 class PostServices(BaseModel):
     name: str
-    duration_minutes: int
+    duration_minutes: int = Field(gt=0)
     price: Decimal = Decimal("0.00")
+
+
+class UpdateService(BaseModel):
+    name: Optional[str] = None
+    duration_minutes: Optional[int] = Field(default=None, gt=0)
+    price: Optional[Decimal] = None
 
 
 class AddServices(BaseModel):
@@ -47,6 +53,13 @@ class CreateSlots(BaseModel):
     service_id : int
     start_time: datetime
     end_time: datetime
+
+
+class UpdateSlots(BaseModel):
+    service_id: Optional[int] = None
+    start_time: Optional[datetime] = None
+    end_time: Optional[datetime] = None
+    status: Optional[SlotStatus] = None
 
 class AddSlots(BaseModel):
     id: Optional[int]= None

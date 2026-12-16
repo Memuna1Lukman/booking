@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  verify:
+  verify-backend:
     name: Verify backend
     runs-on: ubuntu-latest
 
@@ -33,18 +33,44 @@ jobs:
         working-directory: Backend
         run: python -m compileall -q raw
 
-      - name: Run tests when present
+      - name: Run backend tests
         working-directory: Backend
-        run: |
-          if [ -d tests ] && find tests -type f -name 'test_*.py' -print -quit | grep -q .; then
-            python -m pytest
-          else
-            echo "No tests found; skipping pytest."
-          fi
+        run: python -m unittest discover -s tests -p 'test_*.py'
+
+  verify-frontend:
+    name: Verify frontend
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: Frontend/package-lock.json
+
+      - name: Install dependencies
+        working-directory: Frontend
+        run: npm ci
+
+      - name: Run frontend tests
+        working-directory: Frontend
+        run: npm test
+
+      - name: Run frontend lint
+        working-directory: Frontend
+        run: npm run lint
+
+      - name: Build frontend
+        working-directory: Frontend
+        run: npm run build
 
   deploy-production:
     name: Deploy to Vercel
-    needs: verify
+    needs: [verify-backend, verify-frontend]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: production

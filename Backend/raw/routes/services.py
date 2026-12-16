@@ -41,3 +41,40 @@ def get_unique_service(id:int,db:Session = Depends(get_db)):
     if not service:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="Service Not Found")
     return service
+
+
+@router.patch("/{id}", response_model=schemas.AddServices)
+def update_service(
+    id: int,
+    service_update: schemas.UpdateService,
+    db: Session = Depends(get_db),
+    current_user: models.Users = Depends(oauth.get_current_admin),
+):
+    service = db.query(models.Services).filter(models.Services.id == id).first()
+    if not service:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Service not found")
+    for field, value in service_update.model_dump(exclude_unset=True).items():
+        setattr(service, field, value)
+    try:
+        db.commit()
+        db.refresh(service)
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Could not update service")
+    return service
+
+
+@router.delete("/{id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_service(
+    id: int,
+    db: Session = Depends(get_db),
+    current_user: models.Users = Depends(oauth.get_current_admin),
+):
+    service = db.query(models.Services).filter(models.Services.id == id).first()
+    if not service:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Service not found")
+    if db.query(models.AvailabilitySlot).filter(models.AvailabilitySlot.service_id == id).first():
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Delete the service's slots first")
+    db.delete(service)
+    db.commit()
+    return

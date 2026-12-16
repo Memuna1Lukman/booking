@@ -1,8 +1,15 @@
 import { useEffect, useState } from 'react'
 import { getSlots } from '../api/slots'
 
-function dateKey(value) {
-  return String(value || '').slice(0, 10)
+function dateKey(value, timeZone) {
+  const parsed = new Date(value)
+  if (Number.isNaN(parsed.getTime())) return ''
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(parsed)
 }
 
 export function useAvailableDates(serviceId) {
@@ -15,9 +22,10 @@ export function useAvailableDates(serviceId) {
       return () => { active = false }
     }
 
-    getSlots({ serviceId })
+    const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
+    getSlots({ serviceId, timezone: timeZone })
       .then((slots) => {
-        if (active) setAvailableDates([...new Set((Array.isArray(slots) ? slots : []).map((slot) => dateKey(slot.start_time)))])
+        if (active) setAvailableDates([...new Set((Array.isArray(slots) ? slots : []).map((slot) => dateKey(slot.start_time, timeZone)).filter(Boolean))])
       })
       .catch(() => { if (active) setAvailableDates([]) })
 

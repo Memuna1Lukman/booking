@@ -1,16 +1,67 @@
-# React + Vite
+# Booking application
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This repository contains a React/Vite frontend in `Frontend` and a FastAPI backend in `Backend`.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Backend
 
-## React Compiler
+1. Create a PostgreSQL database and copy the backend environment values into `Backend/.env`:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+   ```env
+   DATABASE_HOSTNAME=localhost
+   DATABASE_PORT=5432
+   DATABASE_NAME=booking
+   DATABASE_USERNAME=postgres
+   DATABASE_PASSWORD=your-password
+   SECRET_KEY=replace-with-a-long-random-value
+   ALGORITHM=HS256
+   ACCESS_TOKEN_EXPIRE_MINUTES=30
+   ```
 
-## Expanding the ESLint configuration
+2. Install and start the API:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+   ```bash
+   cd Backend
+   python -m venv .venv
+   source .venv/bin/activate
+   pip install -r requirements.txt
+   alembic upgrade head
+   uvicorn raw.main:app --reload --port 8000
+   ```
+
+Migrations must run before the API starts. To create a migration after changing the SQLAlchemy models, use `alembic revision --autogenerate -m "describe change"`, review it, then apply it with `alembic upgrade head`.
+
+### Frontend
+
+Create `Frontend/.env.local`:
+
+```env
+VITE_API_URL=http://localhost:8000
+```
+
+Then run:
+
+```bash
+cd Frontend
+npm ci
+npm run dev
+```
+
+The frontend also supports `npm test`, `npm run lint`, and `npm run build`.
+
+## Deployment
+
+For Render, use the included `Backend/render.yaml` blueprint (or configure `Backend` as the root directory), install with `pip install -r requirements.txt`, and start with:
+
+```bash
+alembic upgrade head && uvicorn raw.main:app --host 0.0.0.0 --port $PORT
+```
+
+Set the backend environment variables above in Render and set `CORS_ORIGINS` to the deployed frontend origin(s).
+
+For Vercel, use `Frontend` as the project root, set `VITE_API_URL` to the deployed API URL, and use `npm run build` with `dist` as the output directory.
+
+## Data and access rules
+
+Services shown on the public homepage come from the API; an empty or unavailable catalog is shown as such. Booking and My Bookings require an authenticated account. Cancelled bookings remain in the database as history but are not returned in the customer bookings list.
