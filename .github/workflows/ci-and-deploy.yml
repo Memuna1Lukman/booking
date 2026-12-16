@@ -70,11 +70,11 @@ jobs:
   deploy-production:
     name: Deploy to Vercel
     needs: [verify-backend, verify-frontend]
-    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     concurrency:
       group: production-deployment
-      cancel-in-progress: true
+      cancel-in-progress: false
     environment: production
     env:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
@@ -93,7 +93,7 @@ jobs:
           git fetch origin main --depth=1
           if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
             echo "::error::This workflow is stale; origin/main has moved since this run started."
-            echo "Use an explicit workflow_dispatch run for an intentional rollback."
+            echo "Deploy the current main revision or use the Vercel dashboard for an intentional rollback."
             exit 1
           fi
 
@@ -117,7 +117,7 @@ jobs:
 
       - name: Verify pinned Vercel CLI
         working-directory: Frontend
-        run: npx --yes vercel@64.5.0 --version | grep -Fx 'Vercel CLI 64.5.0'
+        run: npx --yes vercel@64.5.0 --version | grep -Fx '64.5.0'
 
       - name: Pull Vercel project settings
         working-directory: Frontend
