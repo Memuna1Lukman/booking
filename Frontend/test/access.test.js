@@ -1,5 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import path from 'node:path'
 import {
   PROTECTED_ROUTES,
   PUBLIC_NAV_ITEMS,
@@ -9,6 +11,7 @@ import {
   isProtectedRoute,
   loginPathFor,
 } from '../src/app/access.js'
+import { protectedRouteRedirect } from '../src/app/routeBehavior.js'
 
 test('signed-out users cannot access customer routes', () => {
   assert.deepEqual(PROTECTED_ROUTES, ['/dashboard', '/book', '/bookings'])
@@ -26,8 +29,28 @@ test('protected route redirects preserve the requested page', () => {
   assert.equal(getPostAuthPath(''), '/dashboard')
 })
 
+test('the protected route behavior redirects signed-out users and allows signed-in users', () => {
+  assert.equal(protectedRouteRedirect('/book', null, false), '/login?returnTo=%2Fbook')
+  assert.equal(protectedRouteRedirect('/bookings', null, false), '/login?returnTo=%2Fbookings')
+  assert.equal(protectedRouteRedirect('/book', { id: 1 }, false), null)
+  assert.equal(protectedRouteRedirect('/bookings', { id: 1 }, false), null)
+  assert.equal(protectedRouteRedirect('/book', null, true), null)
+})
+
 test('public navigation exposes no direct booking action', () => {
   assert.deepEqual(PUBLIC_NAV_ITEMS.map(({ label }) => label), ['Home', 'Services', 'How it works'])
   assert.equal(PUBLIC_NAV_ITEMS.some(({ path }) => ['/book', '/bookings'].includes(path)), false)
   assert.equal(PUBLIC_SERVICE_CTA, 'Create account to book')
+})
+
+test('the rendered public navigation and homepage contain no direct guest booking control', () => {
+  const appSource = fs.readFileSync(path.resolve('src/App.jsx'), 'utf8')
+  const homeSource = fs.readFileSync(path.resolve('src/pages/HomePage.jsx'), 'utf8')
+
+  assert.match(appSource, /navItems = user\s*\?/)
+  assert.match(appSource, /protectedRouteRedirect\(route, user, loading\)/)
+  assert.match(appSource, /if \(redirectPath\) go\(redirectPath\)/)
+  assert.doesNotMatch(homeSource, /go\(['"]\/book(?:['"]|[?])/)
+  assert.doesNotMatch(homeSource, /Book Now|Book an appointment|Book an Appointment/)
+  assert.match(homeSource, /id="how-it-works"/)
 })
