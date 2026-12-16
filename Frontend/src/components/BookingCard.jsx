@@ -1,21 +1,9 @@
 import { Calendar, Clock, Video, Trash2 } from 'lucide-react'
-
-function formatTime(rawTime) {
-  if (!rawTime) return ''
-  const str = String(rawTime).slice(0, 5)
-  const parts = str.split(':')
-  if (parts.length < 2) return str
-  const h = parseInt(parts[0], 10)
-  const m = parts[1]
-  if (isNaN(h)) return str
-  const ampm = h >= 12 ? 'PM' : 'AM'
-  const displayH = h % 12 === 0 ? 12 : h % 12
-  return `${displayH}:${m} ${ampm}`
-}
+import { datePart, formatTime } from '../utils/dateTime'
 
 export function BookingCard({ booking, onCancel }) {
   const serviceName = booking.service?.name || booking.service_name || booking.slot?.service?.name || 'Appointment'
-  const date = booking.date || booking.slot?.date || booking.slot?.start_time?.slice(0, 10)
+  const date = booking.date || booking.slot?.date || datePart(booking.slot?.start_time)
   const rawTime = booking.start_time || booking.slot?.start_time
   const time = formatTime(rawTime)
 
@@ -56,7 +44,7 @@ export function BookingCard({ booking, onCancel }) {
             )}
             <span className="meta-item">
               <Video size={14} />
-              Google Meet
+              Online appointment
             </span>
           </div>
         </div>

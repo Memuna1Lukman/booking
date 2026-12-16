@@ -1,9 +1,10 @@
-import { CheckCircle2, Calendar, Clock, Video, Mail, ArrowRight } from 'lucide-react'
+import { CheckCircle2, Calendar, Clock, Video, ArrowRight } from 'lucide-react'
 import { Button } from './ui/Button'
+import { datePart, formatTime } from '../utils/dateTime'
 
 export function BookingSuccess({ booking, onDone }) {
   const serviceName = booking?.service?.name || booking?.service_name || booking?.slot?.service?.name || 'Confirmed Appointment'
-  const date = booking?.date || booking?.slot?.date || booking?.slot?.start_time?.slice(0, 10)
+  const date = booking?.date || booking?.slot?.date || datePart(booking?.slot?.start_time)
   const time = booking?.start_time || booking?.slot?.start_time
 
   const formattedDate = date
@@ -24,7 +25,7 @@ export function BookingSuccess({ booking, onDone }) {
       <span className="success-eyebrow">Reservation Confirmed</span>
       <h2 className="success-title">You’re officially booked!</h2>
       <p className="success-subtitle">
-        We’ve reserved your time and sent the calendar invite with meeting instructions.
+        We’ve reserved your time. Your booking details are shown below.
       </p>
 
       {booking?.id && (
@@ -58,16 +59,16 @@ export function BookingSuccess({ booking, onDone }) {
             <Clock size={18} className="detail-icon" />
             <div>
               <span className="detail-label">Time</span>
-              <strong className="detail-value">{String(time).slice(0, 5)}</strong>
+              <strong className="detail-value">{formatTime(time)}</strong>
             </div>
           </div>
         )}
 
         <div className="confirmed-detail-item">
-          <Mail size={18} className="detail-icon" />
+          <Calendar size={18} className="detail-icon" />
           <div>
-            <span className="detail-label">Meeting Access</span>
-            <strong className="detail-value">Google Meet link sent to your email</strong>
+            <span className="detail-label">Next step</span>
+            <strong className="detail-value">Use your booking details to join or prepare</strong>
           </div>
         </div>
       </div>

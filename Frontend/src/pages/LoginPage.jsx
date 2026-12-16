@@ -153,7 +153,7 @@ export function LoginPage({ go, initialMode = 'login' }) {
             <p className="auth-subtitle">
               {mode === 'signup'
                 ? 'Sign up to reserve sessions, manage appointments, and access your schedule.'
-                : 'Sign in to manage your appointments, reschedule times, and view bookings.'}
+                : 'Sign in to manage your appointments and view bookings.'}
             </p>
           </div>
 

@@ -2,19 +2,7 @@ import { Calendar, Clock, Video, ShieldCheck, ArrowRight } from 'lucide-react'
 import { useAuth } from '../hooks/useAuth'
 import { Button } from './ui/Button'
 import { Spinner } from './ui/Spinner'
-
-function formatTime(rawTime) {
-  if (!rawTime) return ''
-  const str = String(rawTime).slice(0, 5)
-  const parts = str.split(':')
-  if (parts.length < 2) return str
-  const h = parseInt(parts[0], 10)
-  const m = parts[1]
-  if (isNaN(h)) return str
-  const ampm = h >= 12 ? 'PM' : 'AM'
-  const displayH = h % 12 === 0 ? 12 : h % 12
-  return `${displayH}:${m} ${ampm}`
-}
+import { formatTime } from '../utils/dateTime'
 
 export function BookingConfirmation({ service, date, slot, onConfirm, loading, go }) {
   const { user } = useAuth()

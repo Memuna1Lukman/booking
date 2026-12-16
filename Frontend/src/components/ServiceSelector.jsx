@@ -44,7 +44,7 @@ export function ServiceSelector({ services, value, onChange }) {
                   </span>
                   <span className="badge badge-subtle">
                     <Video size={12} className="badge-icon" />
-                    Google Meet / Video
+                    Online appointment
                   </span>
                 </div>
               </div>

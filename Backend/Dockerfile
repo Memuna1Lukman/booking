@@ -15,8 +15,7 @@ COPY . .
 ENV PYTHONPATH=/Backend
 
 # Because you copied everything, your code is now at: /raw/raw/main.py
-CMD ["uvicorn", "raw.main:app", "--host", "0.0.0.0", "--port", "8000"]
-
+CMD ["sh", "-c", "alembic upgrade head && exec uvicorn raw.main:app --host 0.0.0.0 --port 8000"]
 
 
 

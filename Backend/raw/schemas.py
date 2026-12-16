@@ -1,4 +1,4 @@
-from pydantic import BaseModel,EmailStr,ConfigDict
+from pydantic import BaseModel,EmailStr,ConfigDict,Field
 from typing import Optional
 from datetime import datetime
 from decimal import Decimal
@@ -12,7 +12,7 @@ class TokenData(BaseModel):
 class UserCreate(BaseModel):
     username: str
     email: EmailStr
-    password: str
+    password: str = Field(min_length=6)
 
 
 class UserOut(BaseModel):

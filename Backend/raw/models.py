@@ -52,14 +52,14 @@ class AvailabilitySlot(Base):
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
     service = relationship("Services", back_populates="slots")
-    booking = relationship("Bookings", back_populates="slot", uselist=False)
+    bookings = relationship("Bookings", back_populates="slot")
 
 
 class Bookings(Base):
     __tablename__ = "bookings"
 
     id = Column(Integer, primary_key=True)
-    slot_id = Column(Integer, ForeignKey("slots.id"), nullable=False, unique=True)  # <-- double-booking guard
+    slot_id = Column(Integer, ForeignKey("slots.id"), nullable=False)
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
     status = Column(Enum(BookingStatus), nullable=False, default=BookingStatus.confirmed)
     created_at = Column(DateTime(timezone=True), server_default=func.now())

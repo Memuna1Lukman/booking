@@ -102,7 +102,7 @@ const testimonials = [
   },
   {
     quote:
-      'The cleanest scheduling platform we have used. The live timezone sync, automated Google Meet invites, and instant confirmations brought our no-show rate down to practically zero.',
+      'The cleanest scheduling platform we have used. The live availability and instant confirmations brought our no-show rate down to practically zero.',
     author: 'Marcus Chen',
     role: 'Founder & Advisor',
     company: 'ScaleOps',
@@ -111,7 +111,7 @@ const testimonials = [
   },
   {
     quote:
-      'Booking a high-value consultation used to feel clunky and disjointed. With Luma, our guests pick a slot in 30 seconds and receive calendar invites immediately. Absolute game changer.',
+      'Booking a high-value consultation used to feel clunky and disjointed. With Luma, our guests pick a slot in 30 seconds and receive an immediate confirmation. Absolute game changer.',
     author: 'Amara Okafor',
     role: 'Design Director',
     company: 'Kinetic Labs',
@@ -127,19 +127,19 @@ const faqs = [
       'No! Guests can book any available service without creating an account. If you want to keep track of your bookings and manage them in one dashboard, you can sign in anytime.',
   },
   {
-    question: 'How do video meeting links and calendar invites work?',
+    question: 'What happens after I book?',
     answer:
-      'As soon as your reservation is confirmed, an automated calendar event is created with your Google Meet video link and full instructions sent straight to your email.',
+      'As soon as your reservation is confirmed, you will see the appointment date, time, and booking reference on screen.',
   },
   {
-    question: 'Can I reschedule or cancel my appointment?',
+    question: 'Can I cancel my appointment?',
     answer:
-      'Yes, absolutely. Every booking comes with flexible management. You can cancel or reschedule through your confirmation link or directly from the My Bookings page with zero penalties.',
+      'You can cancel an appointment from the My Bookings page. Cancelled slots become available for someone else to book.',
   },
   {
     question: 'How does timezone detection work for international guests?',
     answer:
-      'Luma automatically translates all calendar slots to your local system timezone in real-time, completely preventing timezone conversion errors or double bookings.',
+      'Times are displayed using your browser timezone when the API returns a full timestamp.',
   },
 ]
 
@@ -320,7 +320,7 @@ export function HomePage({ go }) {
               </span>
               <span className="widget-tag">
                 <Video size={13} />
-                Google Meet
+                Online appointment
               </span>
               <span className="widget-tag status-available">
                 <span className="pulse-dot" />
@@ -577,7 +577,7 @@ export function HomePage({ go }) {
             </div>
             <h3 className="step-card-title">3. Confirmed in seconds</h3>
             <p className="step-card-text">
-              Receive your confirmed reservation, Google Meet video link, and calendar invite instantly. Need to adjust? Reschedule anytime with one click.
+              Receive your confirmed reservation and booking reference instantly. If plans change, cancel the reservation from My Bookings.
             </p>
           </div>
         </div>
@@ -610,9 +610,9 @@ export function HomePage({ go }) {
             <div className="feature-icon-box">
               <Globe size={22} />
             </div>
-            <h3 className="feature-title">Smart Timezone Intelligence</h3>
+            <h3 className="feature-title">Clear appointment times</h3>
             <p className="feature-desc">
-              Automatic local timezone conversion ensures you and your guests are always on the same page, anywhere in the world.
+              Appointment timestamps are formatted consistently so the date and time are clear wherever you book.
             </p>
           </div>
 
@@ -620,9 +620,9 @@ export function HomePage({ go }) {
             <div className="feature-icon-box">
               <ShieldCheck size={22} />
             </div>
-            <h3 className="feature-title">Buffer Time & Focus Protection</h3>
+            <h3 className="feature-title">Reliable availability</h3>
             <p className="feature-desc">
-              Smart buffer management prevents back-to-back fatigue by preserving transition breaks between appointments.
+              Slot validation prevents past and overlapping availability from being published.
             </p>
           </div>
 
@@ -630,9 +630,9 @@ export function HomePage({ go }) {
             <div className="feature-icon-box">
               <Share2 size={22} />
             </div>
-            <h3 className="feature-title">Frictionless Rescheduling</h3>
+            <h3 className="feature-title">Simple cancellation</h3>
             <p className="feature-desc">
-              Plans change. Guests can modify or cancel reservations with a single click without needing to chase down coordinators.
+              Plans change. Guests can cancel reservations from their bookings page without contacting a coordinator.
             </p>
           </div>
         </div>
@@ -796,7 +796,7 @@ export function HomePage({ go }) {
             <h4>Confidence & Trust</h4>
             <span>Instant confirmations</span>
             <span>Free cancellation</span>
-            <span>Google Meet integration</span>
+            <span>Clear booking details</span>
             <span>No account required</span>
           </div>
         </div>

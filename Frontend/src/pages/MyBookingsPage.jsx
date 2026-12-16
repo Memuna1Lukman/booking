@@ -31,7 +31,7 @@ export function MyBookingsPage({ go }) {
           </div>
           <h2>Sign in to view your bookings</h2>
           <p>
-            Track your upcoming consultations, manage reservations, and access your meeting links all in one place.
+            Track your upcoming consultations and manage your reservations in one place.
           </p>
           <div className="prompt-actions">
             <Button variant="primary" onClick={() => go('/login')}>
@@ -75,7 +75,7 @@ export function MyBookingsPage({ go }) {
           <span className="eyebrow-badge">My Schedule</span>
           <h1 className="page-main-heading">Bookings & Reservations</h1>
           <p className="page-subheading">
-            View all your upcoming consultations, manage meeting times, and download calendar invites.
+            View your upcoming consultations and manage your reservations.
           </p>
         </div>
         <div className="page-header-actions">

@@ -4,7 +4,7 @@ import models,schemas,oauth
 from database import get_db
 from sqlalchemy.orm import Session
 from typing import List
-from datetime import date,timedelta,datetime
+from datetime import date,timedelta,datetime,timezone
 
 
 router = APIRouter(
@@ -18,12 +18,27 @@ def create_slots(slot:schemas.CreateSlots,db:Session = Depends(get_db),current_u
     service = db.query(models.Services).filter(models.Services.id == slot.service_id).first()
     if not service:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Service not found")
-    # change into a dict
     slot_dict = slot.model_dump()
-    
-    # # how do i make sure that thee endtime and the start time are different and also the endtime is greater than the start time let me try
-    if  slot_dict["start_time"] >= slot_dict["end_time"]:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,detail="Badd request")
+    start_time = slot_dict["start_time"]
+    end_time = slot_dict["end_time"]
+    now = datetime.now(timezone.utc)
+
+    if start_time.tzinfo is None or end_time.tzinfo is None:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Slot times must include a timezone",
+        )
+    if start_time >= end_time:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="End time must be after start time")
+    if start_time <= now:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Slot must start in the future")
+
+    overlapping_slot = db.query(models.AvailabilitySlot).filter(
+        models.AvailabilitySlot.start_time < end_time,
+        models.AvailabilitySlot.end_time > start_time,
+    ).first()
+    if overlapping_slot:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Slot overlaps an existing slot")
 
     add_slots = models.AvailabilitySlot(**slot_dict)
     try:
@@ -44,7 +59,8 @@ def get_slots(
 ):
     # only get all the slots that are still open
     query = db.query(models.AvailabilitySlot).filter(
-        models.AvailabilitySlot.status == models.SlotStatus.open
+        models.AvailabilitySlot.status == models.SlotStatus.open,
+        models.AvailabilitySlot.start_time > datetime.now(timezone.utc),
     )
     if date_filter is not None:
         start_of_day = datetime.combine(date_filter,datetime.min.time())
