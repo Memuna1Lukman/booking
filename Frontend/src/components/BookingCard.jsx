@@ -1,5 +1,5 @@
 import { Calendar, Clock, Video, Trash2 } from 'lucide-react'
-import { datePart, formatTime } from '../utils/dateTime'
+import { datePart, formatDate, formatTime } from '../utils/dateTime'
 
 export function BookingCard({ booking, onCancel }) {
   const serviceName = booking.service?.name || booking.service_name || booking.slot?.service?.name || 'Appointment'
@@ -7,14 +7,7 @@ export function BookingCard({ booking, onCancel }) {
   const rawTime = booking.start_time || booking.slot?.start_time
   const time = formatTime(rawTime)
 
-  const formattedDate = date
-    ? new Date(`${date}T12:00:00`).toLocaleDateString('en-US', {
-        weekday: 'short',
-        month: 'short',
-        day: 'numeric',
-        year: 'numeric',
-      })
-    : 'Date pending'
+  const formattedDate = date ? formatDate(rawTime || date) : 'Date pending'
 
   return (
     <article className="user-reservation-card">

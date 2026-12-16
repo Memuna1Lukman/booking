@@ -1,19 +1,19 @@
 import { BookingCard } from './BookingCard'
 import { CalendarX, Sparkles } from 'lucide-react'
 
-export function BookingList({ bookings, onCancel }) {
+export function BookingList({ bookings, onCancel, emptyTitle = 'No upcoming bookings found', emptyText = 'When you reserve time with our team, your upcoming appointments will appear here.', showBookAction = true }) {
   if (!bookings || !bookings.length) {
     return (
       <div className="empty-bookings-panel">
         <div className="empty-icon-circle">
           <CalendarX size={36} />
         </div>
-        <h3>No upcoming bookings found</h3>
-        <p>When you reserve time with our team or hosts, your upcoming appointments will appear here.</p>
-        <a href="#/book" className="btn btn-primary" style={{ marginTop: '16px' }}>
+        <h3>{emptyTitle}</h3>
+        <p>{emptyText}</p>
+        {showBookAction && <a href="#/book" className="btn btn-primary" style={{ marginTop: '16px' }}>
           <Sparkles size={16} />
           <span>Book an Appointment</span>
-        </a>
+        </a>}
       </div>
     )
   }

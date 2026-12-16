@@ -6,6 +6,7 @@ import { Spinner } from '../components/ui/Spinner'
 import { Button } from '../components/ui/Button'
 import { Modal } from '../components/ui/Modal'
 import { Calendar, Plus, RefreshCw, AlertCircle, LogIn, UserPlus } from 'lucide-react'
+import { cancelledBookings, confirmedBookings } from '../utils/bookings'
 
 export function MyBookingsPage({ go }) {
   const { user, loading: authLoading } = useAuth()
@@ -112,7 +113,24 @@ export function MyBookingsPage({ go }) {
           </Button>
         </div>
       ) : (
-        <BookingList bookings={bookings} onCancel={handleCancelClick} />
+        <>
+          <BookingList
+            bookings={confirmedBookings(bookings)}
+            onCancel={handleCancelClick}
+          />
+          {cancelledBookings(bookings).length > 0 && (
+            <section className="booking-history-section" aria-labelledby="cancelled-bookings-heading">
+              <h2 id="cancelled-bookings-heading">Cancelled bookings</h2>
+              <p className="page-subheading">Cancelled reservations are kept here for your records.</p>
+              <BookingList
+                bookings={cancelledBookings(bookings)}
+                emptyTitle="No cancelled bookings"
+                emptyText="Cancelled reservations will appear here for your records."
+                showBookAction={false}
+              />
+            </section>
+          )}
+        </>
       )}
 
       {cancelingId && (

@@ -53,6 +53,15 @@ def update_service(
     service = db.query(models.Services).filter(models.Services.id == id).first()
     if not service:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Service not found")
+    has_confirmed_booking = db.query(models.Bookings).join(
+        models.AvailabilitySlot,
+        models.Bookings.slot_id == models.AvailabilitySlot.id,
+    ).filter(
+        models.AvailabilitySlot.service_id == id,
+        models.Bookings.status == models.BookingStatus.confirmed,
+    ).first()
+    if has_confirmed_booking:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Cannot edit a service with confirmed bookings")
     for field, value in service_update.model_dump(exclude_unset=True).items():
         setattr(service, field, value)
     try:

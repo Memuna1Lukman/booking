@@ -5,6 +5,9 @@ export function useBookings(autoLoad = true) {
   const refresh = useCallback(() => { setLoading(true); return bookingApi.getBookings().then((data) => setBookings(Array.isArray(data) ? data : data.items || [])).catch((err) => { setError(err); throw err }).finally(() => setLoading(false)) }, [])
   useEffect(() => { if (autoLoad) queueMicrotask(() => { refresh().catch(() => {}) }) }, [autoLoad, refresh])
   const create = async (payload) => { const booking = await bookingApi.createBooking(payload); setBookings((all) => [booking, ...all]); return booking }
-  const cancel = async (id) => { await bookingApi.cancelBooking(id); setBookings((all) => all.filter((booking) => booking.id !== id)) }
+  const cancel = async (id) => {
+    await bookingApi.cancelBooking(id)
+    setBookings((all) => all.map((booking) => booking.id === id ? { ...booking, status: 'cancelled' } : booking))
+  }
   return { bookings, loading, error, refresh, create, cancel }
 }

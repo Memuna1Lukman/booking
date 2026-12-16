@@ -18,3 +18,17 @@ export function datePart(rawDateTime) {
   const value = String(rawDateTime)
   return value.includes('T') ? value.slice(0, 10) : value
 }
+
+export function formatDate(rawDate, options = {}) {
+  if (!rawDate) return ''
+  const value = String(rawDate)
+  const parsed = new Date(value.includes('T') ? value : `${value}T12:00:00`)
+  if (Number.isNaN(parsed.getTime())) return value
+  return parsed.toLocaleDateString([], {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    ...options,
+  })
+}

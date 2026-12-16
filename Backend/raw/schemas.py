@@ -29,13 +29,13 @@ class UserOut(BaseModel):
 class PostServices(BaseModel):
     name: str
     duration_minutes: int = Field(gt=0)
-    price: Decimal = Decimal("0.00")
+    price: Decimal = Field(default=Decimal("0.00"), ge=0)
 
 
 class UpdateService(BaseModel):
     name: Optional[str] = None
     duration_minutes: Optional[int] = Field(default=None, gt=0)
-    price: Optional[Decimal] = None
+    price: Optional[Decimal] = Field(default=None, ge=0)
 
 
 class AddServices(BaseModel):

@@ -157,7 +157,7 @@ export function AdminServicesPage() {
             <Calendar size={20} className="text-primary" />
             <div>
               <h3>Open Calendar Time Slot</h3>
-              <p>Add available booking times for guests</p>
+              <p>Add available booking times for authenticated customers</p>
             </div>
           </div>
 

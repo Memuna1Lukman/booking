@@ -59,9 +59,10 @@ alembic upgrade head && uvicorn raw.main:app --host 0.0.0.0 --port $PORT
 ```
 
 Set the backend environment variables above in Render and set `CORS_ORIGINS` to the deployed frontend origin(s).
+The frontend sends cookies with every API request, so the API must allow the exact frontend origin, `allow_credentials` must remain enabled, and production login cookies require HTTPS. Do not use `*` for a credentialed CORS origin.
 
 For Vercel, use `Frontend` as the project root, set `VITE_API_URL` to the deployed API URL, and use `npm run build` with `dist` as the output directory.
 
 ## Data and access rules
 
-Services shown on the public homepage come from the API; an empty or unavailable catalog is shown as such. Booking and My Bookings require an authenticated account. Cancelled bookings remain in the database as history but are not returned in the customer bookings list.
+Services shown on the public homepage come from the API; an empty or unavailable catalog is shown as such. Booking, Dashboard, and My Bookings require an authenticated account. Cancelled bookings remain in the database as history and are returned in the customer booking history without a cancel action.

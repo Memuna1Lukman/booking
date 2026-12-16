@@ -5,7 +5,7 @@ from booking_rules import should_reopen_slot
 from database import get_db
 from sqlalchemy.orm import Session
 from typing import List
-from datetime import date,timedelta,datetime,timezone
+from datetime import datetime, timezone
 
 
 router = APIRouter(
@@ -48,12 +48,11 @@ def create_bookings(booking:schemas.CreateBooking,db:Session = Depends(get_db),c
 @router.get("", response_model=List[schemas.AddBooking])
 @router.get("/", response_model=List[schemas.AddBooking])
 def get_all_bookings(db:Session = Depends(get_db),current_user:models.Users = Depends(oauth.get_current_user)):
-    # query to get the logged in users bookings
-    bookings = db.query(models.Bookings).filter(
+    # Keep cancelled rows as history. The response includes the related slot and
+    # service through AddBooking.slot, so the UI can distinguish past history.
+    return db.query(models.Bookings).filter(
         models.Bookings.user_id == current_user.id,
-        models.Bookings.status == models.BookingStatus.confirmed,
-    ).all()
-    return bookings
+    ).order_by(models.Bookings.created_at.desc(), models.Bookings.id.desc()).all()
 
 
 @router.get("/admin", response_model=List[schemas.AddBooking])
@@ -99,7 +98,8 @@ def delete_booking(id:int,db:Session = Depends(get_db),current_user:models.Users
         models.Bookings.slot_id == slot.id,
         models.Bookings.status == models.BookingStatus.confirmed,
         models.Bookings.id != del_bookings.id,
-    ).first()
+        models.Bookings.id > del_bookings.id,
+    ).order_by(models.Bookings.id.desc()).with_for_update().first()
     del_bookings.status = models.BookingStatus.cancelled   
     if should_reopen_slot(slot.status, newer_confirmed_booking is not None):
         slot.status = models.SlotStatus.open

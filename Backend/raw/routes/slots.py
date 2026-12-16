@@ -104,6 +104,12 @@ def update_slot(
     if not slot:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Slot Not Found")
 
+    if db.query(models.Bookings).filter(
+        models.Bookings.slot_id == id,
+        models.Bookings.status == models.BookingStatus.confirmed,
+    ).first():
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Cannot edit a slot with a confirmed booking")
+
     values = slot_update.model_dump(exclude_unset=True)
     service_id = values.get("service_id", slot.service_id)
     start_time = values.get("start_time", slot.start_time)

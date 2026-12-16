@@ -1,20 +1,13 @@
 import { CheckCircle2, Calendar, Clock, Video, ArrowRight } from 'lucide-react'
 import { Button } from './ui/Button'
-import { datePart, formatTime } from '../utils/dateTime'
+import { datePart, formatDate, formatTime } from '../utils/dateTime'
 
 export function BookingSuccess({ booking, onDone }) {
   const serviceName = booking?.service?.name || booking?.service_name || booking?.slot?.service?.name || 'Confirmed Appointment'
   const date = booking?.date || booking?.slot?.date || datePart(booking?.slot?.start_time)
   const time = booking?.start_time || booking?.slot?.start_time
 
-  const formattedDate = date
-    ? new Date(`${date}T12:00:00`).toLocaleDateString('en-US', {
-        weekday: 'long',
-        month: 'long',
-        day: 'numeric',
-        year: 'numeric',
-      })
-    : null
+  const formattedDate = date ? formatDate(booking?.slot?.start_time || date, { weekday: 'long', month: 'long' }) : null
 
   return (
     <div className="booking-success-card">
