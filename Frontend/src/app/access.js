@@ -1,11 +1,13 @@
-export const PROTECTED_ROUTES = ['/dashboard', '/book', '/bookings']
+export const PROTECTED_ROUTES = ['/dashboard', '/book', '/bookings', '/admin']
 
 export function isProtectedRoute(route) {
   return PROTECTED_ROUTES.includes(route)
 }
 
 export function canAccessRoute(route, user) {
-  return !isProtectedRoute(route) || Boolean(user)
+  if (!isProtectedRoute(route)) return true
+  if (!user) return false
+  return route !== '/admin' || Boolean(user.is_admin)
 }
 
 export function loginPathFor(route) {

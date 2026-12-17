@@ -23,7 +23,7 @@ export function BookingPage({ go }) {
   const [saving, setSaving] = useState(false)
 
   const availableDates = useAvailableDates(service?.id)
-  const { slots, loading: slotsLoading, error: slotsError } = useSlots(service?.id, date)
+  const { slots, loading: slotsLoading, error: slotsError, refresh: refreshSlots } = useSlots(service?.id, date)
   const { create } = useBookings(false)
 
   // Check for preselected service from homepage navigation
@@ -63,6 +63,8 @@ export function BookingPage({ go }) {
     } catch (error) {
       if (error.status === 409) {
         setConflict(true)
+        setSlot(null)
+        await refreshSlots().catch(() => {})
       } else {
         setBookingError(error.message || 'Failed to complete reservation. Please try again.')
       }

@@ -1,6 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { cancelledBookings, confirmedBookings, upcomingBookings } from '../src/utils/bookings.js'
+import fs from 'node:fs'
+import path from 'node:path'
 
 test('booking history separates confirmed and cancelled rows', () => {
   const bookings = [
@@ -24,4 +26,16 @@ test('upcoming bookings ignore cancelled, past, and invalid appointments and sor
   ]
 
   assert.deepEqual(upcomingBookings(bookings, now).map(({ id }) => id), [4, 1])
+})
+
+test('booking conflict clears the selected slot and refreshes availability', () => {
+  const source = fs.readFileSync(path.resolve('src/pages/BookingPage.jsx'), 'utf8')
+  assert.match(source, /setSlot\(null\)/)
+  assert.match(source, /await refreshSlots\(\)\.catch\(\(\) => \{\}\)/)
+})
+
+test('booking refresh clears stale errors before and after a successful retry', () => {
+  const source = fs.readFileSync(path.resolve('src/hooks/useBookings.js'), 'utf8')
+  assert.match(source, /setLoading\(true\)\s*setError\(null\)/)
+  assert.match(source, /setBookings\(.*\)\s*setError\(null\)/s)
 })

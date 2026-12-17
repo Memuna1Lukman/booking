@@ -5,7 +5,7 @@ import { useServices } from '../hooks/useServices'
 import { BookingCard } from '../components/BookingCard'
 import { Button } from '../components/ui/Button'
 import { Spinner } from '../components/ui/Spinner'
-import { upcomingBookings } from '../utils/bookings'
+import { cancelledBookings, confirmedBookings, upcomingBookings } from '../utils/bookings'
 
 export function DashboardPage({ go }) {
   const { user, loading: authLoading } = useAuth()
@@ -27,6 +27,8 @@ export function DashboardPage({ go }) {
 
   const firstName = user.username?.split(' ')[0] || user.email?.split('@')[0] || 'there'
   const upcoming = upcomingBookings(bookings).slice(0, 3)
+  const confirmed = confirmedBookings(bookings).length
+  const cancelled = cancelledBookings(bookings).length
   const featuredServices = services.slice(0, 3)
 
   return (
@@ -51,11 +53,11 @@ export function DashboardPage({ go }) {
           </div>
           <div className="customer-stat-card">
             <span className="customer-stat-icon is-green"><CheckCircle2 size={18} /></span>
-            <div><strong>{upcoming.length}</strong><span>Upcoming appointments</span></div>
+            <div><strong>{confirmed}</strong><span>Confirmed bookings</span></div>
           </div>
           <div className="customer-stat-card">
             <span className="customer-stat-icon is-blue"><Clock3 size={18} /></span>
-            <div><strong>Flexible</strong><span>Cancel anytime</span></div>
+            <div><strong>{cancelled}</strong><span>Cancelled bookings</span></div>
           </div>
         </div>
 

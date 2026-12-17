@@ -164,10 +164,9 @@ function AppContent() {
   }
 
   let page
-  if (isProtectedRoute(route)) page = <ProtectedRoute route={route} go={go}>{route === '/dashboard' ? <DashboardPage go={go} /> : route === '/book' ? <BookingPage go={go} /> : <MyBookingsPage go={go} />}</ProtectedRoute>
+  if (isProtectedRoute(route)) page = <ProtectedRoute route={route} go={go}>{route === '/admin' ? <AdminServicesPage /> : route === '/dashboard' ? <DashboardPage go={go} /> : route === '/book' ? <BookingPage go={go} /> : <MyBookingsPage go={go} />}</ProtectedRoute>
   else if (route === '/login') page = <LoginPage go={go} initialMode="login" />
   else if (route === '/signup') page = <LoginPage go={go} initialMode="signup" />
-  else if (route === '/admin') page = <AdminServicesPage />
   else page = user ? <DashboardPage go={go} /> : <HomePage go={go} />
 
   return (

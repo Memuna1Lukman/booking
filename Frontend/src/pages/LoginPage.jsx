@@ -77,7 +77,8 @@ export function LoginPage({ go, initialMode = 'login' }) {
           email: cleanEmail,
           password,
         })
-        go(loggedInUser?.user?.is_admin ? '/admin' : returnPath)
+        const signedInUser = loggedInUser?.user || loggedInUser
+        go(returnPath === '/admin' && !signedInUser?.is_admin ? '/dashboard' : (signedInUser?.is_admin && returnPath === '/dashboard' ? '/admin' : returnPath))
       } catch (err) {
         if (err.status === 409 || err.message?.toLowerCase().includes('already exist')) {
           setError('An account with this email or username already exists.')
@@ -91,7 +92,8 @@ export function LoginPage({ go, initialMode = 'login' }) {
       setLoading(true)
       try {
         const loggedInUser = await login({ email: email.trim(), password })
-        go(loggedInUser?.user?.is_admin ? '/admin' : returnPath)
+        const signedInUser = loggedInUser?.user || loggedInUser
+        go(returnPath === '/admin' && !signedInUser?.is_admin ? '/dashboard' : (signedInUser?.is_admin && returnPath === '/dashboard' ? '/admin' : returnPath))
       } catch (err) {
         setError(err.message || 'Invalid email or password.')
       } finally {

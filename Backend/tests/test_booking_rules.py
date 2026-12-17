@@ -1,5 +1,7 @@
 import unittest
 
+import test_setup  # noqa: F401
+
 from raw.booking_rules import should_reopen_slot
 
 

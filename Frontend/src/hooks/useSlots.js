@@ -1,12 +1,27 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { getSlots } from '../api/slots'
 export function useSlots(serviceId, date) {
   const [slots, setSlots] = useState([]); const [loading, setLoading] = useState(false); const [error, setError] = useState(null)
-  useEffect(() => { queueMicrotask(() => {
-    if (!serviceId || !date) { setSlots([]); return }
-    setLoading(true); setError(null)
+  const refresh = useCallback(() => {
+    if (!serviceId || !date) {
+      setSlots([])
+      setError(null)
+      return Promise.resolve([])
+    }
+    setLoading(true)
+    setError(null)
     const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
-    getSlots({ serviceId, date, timezone }).then((data) => setSlots(Array.isArray(data) ? data : data.items || [])).catch(setError).finally(() => setLoading(false))
-  }) }, [serviceId, date])
-  return { slots, loading, error }
+    return getSlots({ serviceId, date, timezone })
+      .then((data) => {
+        const nextSlots = Array.isArray(data) ? data : data.items || []
+        setSlots(nextSlots)
+        setError(null)
+        return nextSlots
+      })
+      .catch((err) => { setError(err); throw err })
+      .finally(() => setLoading(false))
+  }, [serviceId, date])
+
+  useEffect(() => { queueMicrotask(() => { refresh().catch(() => {}) }) }, [refresh])
+  return { slots, loading, error, refresh }
 }
