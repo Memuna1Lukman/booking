@@ -7,10 +7,21 @@ import os
 
 app = FastAPI()
 
-origins = [origin.strip() for origin in os.getenv(
-    "CORS_ORIGINS",
-    "http://localhost:5173,http://localhost:3000,https://booking-one-brown.vercel.app",
-).split(",") if origin.strip()]
+configured_origins = [
+    origin.strip()
+    for origin in os.getenv("CORS_ORIGINS", "").split(",")
+    if origin.strip()
+]
+default_origins = [
+    "http://localhost:5173",
+    "http://localhost:3000",
+    "http://127.0.0.1:5173",
+    "http://127.0.0.1:3000",
+    "https://booking-one-brown.vercel.app",
+]
+# Keep explicitly configured production origins, while ensuring local development
+# works when the frontend intentionally points at the deployed API.
+origins = list(dict.fromkeys([*configured_origins, *default_origins]))
 
 app.add_middleware(
     CORSMiddleware,
